@@ -1,0 +1,14 @@
+{
+  "name": "home-library-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.0",
+    "mysql2": "^3.11.0"
+  }
+}

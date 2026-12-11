@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ჩემი ბიბლიოთეკა</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <h1>ჩემი წიგნების სია</h1>
+
+    <form id="book-form" class="book-form">
+      <input type="text" id="title-input" placeholder="წიგნის დასახელება" required>
+      <input type="text" id="author-input" placeholder="ავტორი" required>
+      <label class="checkbox-label">
+        <input type="checkbox" id="read-input">
+        წაკითხულია
+      </label>
+      <button type="submit" class="btn btn-primary">დამატება</button>
+    </form>
+
+    <table class="book-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>წიგნის დასახელება</th>
+          <th>ავტორი</th>
+          <th>წაკითხულია</th>
+          <th>მოქმედება</th>
+        </tr>
+      </thead>
+      <tbody id="book-list"></tbody>
+    </table>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
