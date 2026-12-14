@@ -14,10 +14,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// სტატიკური ფაილების მიწოდება (შეცვალე 'public', თუ სხვა საქაღალდეში გაქვს)
-app.use(express.static(path.join(__dirname, 'public')));
+// ფრონტენდის სტატიკური ფაილები ერთი დონით ზემოთ (/app საქაღალდეში)
+app.use(express.static(path.join(__dirname, '..')));
 
-// MySQL კავშირის პული (.env ცვლადებიდან)
+// MySQL კავშირის პული
 const db = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   port: Number(process.env.DB_PORT) || 3306,
@@ -29,7 +29,6 @@ const db = mysql.createPool({
   connectionLimit: 10
 });
 
-// ბაზის ჩანაწერის გადაყვანა ფრონტის ობიექტის ფორმატში
 function mapRowToBook(row) {
   return {
     id: row.id,
@@ -73,7 +72,7 @@ app.post('/api/books', async (req, res) => {
   }
 });
 
-// 3. სტატუსის შეცვლა (წაკითხულია / არ არის წაკითხული)
+// 3. სტატუსის შეცვლა
 app.patch('/api/books/:id', async (req, res) => {
   try {
     const { id } = req.params;
