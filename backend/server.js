@@ -2,12 +2,20 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mysql from 'mysql2/promise';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// სტატიკური ფაილების მიწოდება (შეცვალე 'public', თუ სხვა საქაღალდეში გაქვს)
+app.use(express.static(path.join(__dirname, 'public')));
 
 // MySQL კავშირის პული (.env ცვლადებიდან)
 const db = mysql.createPool({
@@ -16,6 +24,7 @@ const db = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  charset: 'utf8mb4',
   waitForConnections: true,
   connectionLimit: 10
 });
